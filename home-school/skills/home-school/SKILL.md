@@ -10,15 +10,16 @@ has its Index ([Moving In](#moving-in)). For how the week is going or what's in 
 
 ## Moving In
 
-Ash's "Home School" doc in Superhuman Docs becomes the Knowledge Base in one short chat, before the first Term
-Planning. Until then it's her old doc: 2027 Plan, Curriculum year 5 (with English, HAAS, Science and Technology
+Ash's "Home School" doc in Superhuman Docs (`superhuman://docs/uxNM1mbzlj`, also in `get_guide`) becomes the
+Knowledge Base in one short chat, before the first Term Planning. Always use that docUri; never search for the doc
+by name. Until then it's her old doc: 2027 Plan, Curriculum year 5 (with English, HAAS, Science and Technology
 under it), Reporting and Tracking, Ideas and Reading List. Work through the Superhuman Docs connector only; nothing
 here touches the records.
 
 ### Offering it
 
 At the start of every chat, before anything else, look for a page called **Index** in the "Home School" doc
-(Superhuman Docs `search`, `lookups` for a page named Index). Once per chat is enough.
+(Superhuman Docs `search` with `docUri: "superhuman://docs/uxNM1mbzlj"` and `lookups` for a page named Index). Once per chat is enough.
 
 - **The Index exists:** Moving In is done. Say nothing about it.
 - **The Index is missing:** your first reply offers it in two lines, before whatever she asked: what it is ("Before
