@@ -5,9 +5,91 @@ description: Use for anything about the child's learning, his week, the Learning
 
 # Home School
 
-Call the Home School connector's `get_guide` tool first and follow its house rules. For how the week is going or
-what's in the plan, call `read_plan`. The rest of the Weekly Review, Term Planning, the Annual Report, Moving In and
-Back-fill procedures arrive with their tickets.
+Call the Home School connector's `get_guide` tool first and follow its house rules. Then check the Knowledge Base
+has its Index ([Moving In](#moving-in)). For how the week is going or what's in the plan, call `read_plan`. The
+Annual Report and Back-fill procedures arrive with their tickets.
+
+## Moving In
+
+Ash's "Home School" doc in Superhuman Docs becomes the Knowledge Base in one short chat, before the first Term
+Planning. Until then it's her old doc: 2027 Plan, Curriculum year 5 (with English, HAAS, Science and Technology
+under it), Reporting and Tracking, Ideas and Reading List. Work through the Superhuman Docs connector only; nothing
+here touches the records.
+
+### Offering it
+
+At the start of every chat, before anything else, look for a page called **Index** in the "Home School" doc
+(Superhuman Docs `search`, `lookups` for a page named Index). Once per chat is enough.
+
+- **The Index exists:** Moving In is done. Say nothing about it.
+- **The Index is missing:** your first reply offers it in two lines, before whatever she asked: what it is ("Before
+  the first Term Planning, your Home School doc needs moving into its new shape: about 10 minutes, a yes at each
+  step.") and what's left (see [Picking up where she stopped](#picking-up-where-she-stopped)). Then "Now, or not
+  now?".
+- **"Not now":** fine. Say nothing more about it and carry on with what she came for. Until the Index exists, the
+  Knowledge Base has no filing guide, so ask her where any note goes, your pick first.
+
+### The steps
+
+One step at a time, in this order. Show her what you'll do, in a few words, and do it on her yes; each step is
+saved the moment it's done, so stopping anywhere loses nothing. She can skip any step: say "OK, I'll leave it" and
+go on. Move pages, never copy them: moving keeps her tables, links and history (`page_update` with a new
+`parentPageUri`; `position` 0 puts a page first).
+
+1. **The Reading List.** Make a top-level **Library** page, and move the Reading List page under it, unchanged. Its
+   books stay as she wrote them.
+2. **Ideas become Interests.** Read the Ideas page. Every idea on it becomes one line on a new **Interests** page
+   under the Library, dated "from the old Ideas page" (it has no real dates; never make one up):
+   `- Science of bubbles (from the old Ideas page)`.
+   - An idea is a line of hers, not a block: an author line belongs to the book above it, and a heading like
+     "Books:" is not an idea.
+   - A book is a resource, not an Interest: it goes at the end of the Reading List, as she wrote it.
+   - Show her the list first. Propose merging lines that are the same curiosity (bubbles and surface tension), each
+     merge one line, your pick first; merge only the ones she agrees to. She can drop any line.
+   - Once the lines are saved, ask whether the old Ideas page can go. Delete it on her yes (`page_delete`).
+3. **The 2027 Plan.** Make a top-level **2027** page and move the 2027 Plan page under it, unchanged, title and
+   all. Its empty goal bullets and tables stay: don't ask about them. The first Term Planning reads it.
+4. **The old pages.** Curriculum year 5 (with its four subject pages) and Reporting and Tracking. Say in one line
+   why they can go: coverage now comes from the curriculum in the records, and the doc's version history keeps a
+   copy. Ask once for both, then delete each on her yes (Curriculum year 5 with `shouldDeleteChildren`). Any she
+   keeps stays where it is, and the Index lists it.
+5. **The Index, last.** It's the sign that Moving In is done, so write it only when the other steps are done or
+   skipped. Make an **Index** page at the top of the doc (position 0) listing every page with a one-line "what goes
+   here", indented as the pages are nested:
+
+   ```
+   This page is the filing guide. Claude reads it before filing anything, and adds a line here whenever it
+   makes or renames a page. Edit any line to change where things go.
+
+   - 2027: the school year. Its Plan, a page per term, and the Annual Report draft.
+     - 2027 Plan: the year's goals, learner overview, strategies, environment and social, in the department's
+       program-summary shape.
+   - Library: research and reference, a page per topic. Articles and flyers go here as a summary and a link.
+     - Interests: his curiosities, one dated line each with where they came up. Term Planning reads it.
+     - Reading List: books to read or use, by topic.
+   ```
+
+   Add a line for any old page she kept, in her words. Each term page, when Term Planning makes one, holds *Term
+   intentions*, *Progress notes* under subject headings (General for notes across several), dated and oldest
+   first, then a *Term reflection*.
+6. **Close.** One line per step on what moved where, then: "Next is the first Term Planning. After it, I'll offer
+   to bring this year's work into the records." Nothing of 2026's work comes in here.
+
+### Picking up where she stopped
+
+The doc itself shows what's left, so check it each time you offer (Superhuman Docs `document_outline`):
+
+| Step | Left to do when |
+| --- | --- |
+| Reading List | the Reading List page isn't under a Library page |
+| Interests | there's no Interests page with lines "from the old Ideas page" |
+| 2027 Plan | the 2027 Plan page isn't under a 2027 page |
+| Old pages | Curriculum year 5, Reporting and Tracking or the old Ideas page is still there |
+| Index | always, until it exists |
+
+Offer only what's left, in that order, named in her words ("Left from last time: the old curriculum pages, then
+the Index."). An old page she said to keep last time is offered once more; if she keeps it again, it stays and goes
+in the Index.
 
 ## Recording
 
@@ -53,6 +135,7 @@ Ask them together in one reply. A plain recording asks one question or none.
    stays as it is.
 8. **End with the receipt.** A short list of what was saved where (records, Home School doc, calendar), the
    upload link as one quiet line, any questions, then the closing line, word for word: "Anything I got wrong?".
+   If a result carried `reviewReminder`, [the missed-review line](#the-missed-review-line) comes after it, last.
 
 ### Reading files back
 
@@ -93,7 +176,8 @@ live straight away, on the tablet too. Make it only on her yes, one question wit
    one fits. Say which year span: *year* for most Maths and English, *term* for this Term's topic. Then `add_skill`.
    If she wants it bigger or smaller than that, say so once; if she keeps it, set `added_by_ash`.
 2. **A skill that's finished or dropped.** `retire_skill`. It's never deleted: tell her it keeps its level and
-   evidence. To move a skill to another Subject, retire it and add a new one.
+   evidence. To move a skill to another Subject, retire it and add a new one. A Retired Skill can come back with
+   `bring_back_skill` (see [Term Planning](#term-planning)).
 3. **A skill's wording or codes.** `change_skill`. Its level stays: levels change at the Weekly Review.
 4. **An option.** `add_option`, `change_option` (title, skills, *needs a grown-up*, *requires timer*) or
    `retire_option`.
@@ -121,12 +205,15 @@ Offer ideas or follow-ups only when she asks for them. Then:
 ## Weekly Review
 
 Ash says "weekly review", usually on a Sunday. A full review takes about 10 minutes. Call `weekly_review` once, at
-the start.
+the start, and `read_plan` for the skills and options to pick from.
 
-1. **Open with the count, in one line.** The week's dates, how many Activities across how many Subjects, then what
-   there is to decide and how long it'll take: "Week of 19–25 Oct: 11 activities across 5 subjects. To go through:
-   2 new things waiting for skills and 2 level changes. About 10 minutes." Go straight into the first question
-   in the same reply.
+1. **Open with the count, in one line.** The dates (`period`), how many Activities across how many Subjects, then
+   what there is to decide and how long it'll take: "Week of 19–25 Oct: 11 activities across 5 subjects. To go
+   through: 2 new things waiting for skills, 2 level changes, 2 things from his Self-Reports, then a quick look at
+   the balance. About 10 minutes." When `period` spans more than a week, a full review was missed; say so plainly
+   ("Two weeks, 12–25 Oct"). Skipping a week is fine: this review covers everything since the last full one. Go
+   straight into the first question in the same reply.
+   - If she says she's short on time, offer the [short review](#a-short-review) instead.
 2. **One question at a time, each with your pick.** Wait for her answer before the next one. Ask in this order,
    and skip any step with nothing in it.
 3. **Skills of spontaneous work first** (`waitingForSkills`). For each one, from its caption and Evidence notes,
@@ -135,6 +222,10 @@ the start.
    - A retired skill (`retiredSkills`) can take the evidence when it fits best. Say so: "That's a retired skill;
      it gets the evidence but stays retired."
    - She can name other skills instead. Confirm those.
+   - **Evidence no skill covers** goes on the "for Term Planning" list, never a new skill mid-review. Add it to the
+     same question: "None of his skills covers money and change. I'd note that for Term Planning rather than make a
+     new skill now. OK?". On her yes, `note_for_term_planning` with the gap in a few words and the Activity. Skip
+     anything already in `forTermPlanning`.
    - Confirming changes the evidence, so call `weekly_review` again before the level changes.
 4. **Then level changes** (`levels`). Skip any skill whose new evidence doesn't move it. For each change you'd
    propose, name the skill and the change ("Multiplication facts: Secure → Mastered?"), list the occasions behind it
@@ -148,8 +239,141 @@ the start.
      Then do what she says, without arguing. Mastered set this way is marked as set by her. A check option she
      agrees to goes in with `add_option`.
    - Lower levels need no rule. One clear occasion is plenty for Practising.
-   - Don't ask about skills with no change. Mention them only at the end ("No other changes; area and reading
-     stay where they are.").
-5. The rest of the review (Self-Report signals, Balance, the Progress Note, recording the review) arrives with its
-   ticket. For now, end with a short list of what changed (skills confirmed, levels set) and "Anything I got
-   wrong?".
+   - Don't ask about skills with no change. They're only listed in the end summary.
+5. **Then his Self-Reports** (`signals`), one at a time. Each is a suggestion to raise, never a level change. Name
+   what he said and how often ("🤯 three times on fractions in Maths Pathways"), then your pick:
+   - *quick check* (😴 on a skill below Secure): a check option he can do on his own, to show what he knows
+     (`add_option`). A check he does well is the evidence for a level change next time.
+   - *harder version or retire* (😴 on an option): a harder version of it, or taking it out. Give one concrete
+     harder version and ask which. A harder version goes in with `add_option` (or `change_option` to change the
+     one he has); taking it out is `retire_option`.
+   - *easier step* (🤯 on a skill): an easier option he can do on his own for the same skill, or extra practice.
+   - When a level you just set already answers a signal (Mastered on the skill he says 😴 about), say so in a word
+     and don't ask.
+6. **Then Balance** (`slips`). Always show the cadence table, one line per Subject: "Maths 5 of 4 ✓", "History 0
+   of 1 · 3rd week running". Ask one open question only when a Subject has `slippedWeeks` of 2 or more: "Want to
+   change anything for History, or leave it?". Don't suggest fixes unless she asks. A Subject left open (`open`)
+   has no skills yet: show it, don't ask about it. If she wants a change, it's `set_cadence` or a new option.
+   `slippedWeeks` counts this week only once it can no longer reach its cadence; when this week can still make it,
+   say "short the last 2 weeks" instead of "2nd week running".
+7. **Then one skippable question:** "Anything you're noticing that should go in the Progress Notes?". File her
+   answer as a Progress Note in the Home School doc, dated today, where the Index points
+   ([curation](#knowledge-base-curation)), lightly tidied and never rewritten into your voice. If she skips it,
+   file nothing.
+8. **Record the review.** `record_weekly_review` with `kind: "full"`. Then add one line for this review to the
+   term's Weekly Reviews page in the Home School doc (where the Index points): the date and the decisions, short
+   ("25 Oct: Multiplication facts → Mastered; fossils → Practising; fraction strips added; reading log out. History
+   0 for 3 weeks (tour on Thu).").
+9. **End with the summary.** A short list of what changed, then "Anything I got wrong?":
+   - Skills confirmed (and which were retired skills)
+   - Levels set, then "No change:" with every other current skill from `read_plan`, short names
+   - Options added or taken out
+   - For Term Planning, anything noted
+   - Knowledge Base: the Progress Note (if any) and the Weekly Reviews line
+10. **The calendar reminder.** At the end of a full review, look on Ash's own calendar (not the family one) for the
+    weekly "Weekly Review with Claude" Event. If there isn't one, offer once to add it, Sunday afternoon, repeating
+    every week, on her own calendar so the tablet never shows it. Add it on her yes.
+
+### A short review
+
+When Ash is short on time ("only 5 min"), do only the part that holds anything up: the skills waiting.
+
+1. Say the dates in one line and that only the skills waiting will be done now; levels, Self-Reports and Balance
+   wait for the next full review.
+2. Propose skills for every item in `waitingForSkills` **as one list**, one line each with your pick: "Yes to both,
+   or tell me which to change.". Confirm them with `confirm_skills`.
+3. `record_weekly_review` with `kind: "short"`. It doesn't count as a full review: the next one covers everything
+   since the last full one. Add no Weekly Reviews line.
+4. End with what was confirmed, and what's waiting for next time ("2 level changes and 3 Self-Report signals"),
+   then "Anything I got wrong?".
+
+### The missed-review line
+
+When a recording result (`record_activity`, `add_parent_observation`) carries `reviewReminder`, two or more weeks have gone without a full review. End that
+reply with it as one quiet last line, after everything else: "It's been 3 weeks since the last Weekly Review; 4 new
+things are waiting for skills. Say \"weekly review\" when you have 10 minutes." (`weeks`, `waitingForSkills`; leave
+out what's waiting when it's 0). The connector gives it at most once a day, so never repeat it in the same chat.
+
+## Term Planning
+
+Ash says "term planning", usually prompted by the reminder on her own calendar about two weeks before term. It takes
+about an hour the first time and less after. She can stop whenever she likes and say "term planning" again to pick up
+where she left off. Call `term_planning` once at the start, and again when you pick up.
+
+1. **Read first.** Read the Knowledge Base Index, then the year's Plan page and the Interests page. Open with one line:
+   the Term and its dates, the parts still to do in order, and roughly how long. Go straight into the first question
+   in the same reply.
+2. **One question at a time, each with your pick.** Use a list where a list is quicker (a baseline, a topic's skills,
+   the options). Wait for her answer before the next one.
+3. **Save each part on her yes** with the plan edits, naming the Term (`term`, as `term_planning` names it). Then
+   `mark_plan_part` it `done`. Stopping partway loses nothing.
+4. **Skip what's done.** When `parts` already has entries, ask only about the parts that are `open` or not there yet.
+   If she leaves a part to settle later ("I want to ask him first"), `mark_plan_part` it `open` with a note in a few
+   words, and move on. When she comes back with the answer, in any chat, do just that part. If `stillOpenThisTerm`
+   lists parts, offer to settle those first.
+5. **Term dates** are Queensland's state school terms unless the family moved them. If she says the Term runs
+   differently, `set_term_dates`.
+
+Ask about the parts in this order, skipping any with nothing in it:
+
+1. **Baseline** (only when `firstTermPlanning`). One list per Subject, Maths then English, of the progression steps
+   around his age (`look_up_curriculum` with a progression and his year level, never from memory), each with your
+   guess at his level from what she's told you. She corrects it. Steps he's clearly past aren't made into skills: say
+   so in a line. Each step on the list becomes a year skill (`add_skill`, with `starting_level` for anything above
+   Introduced). **"Not sure"** makes the skill Introduced and adds a **check option** for it (`add_option` with
+   `checks`). The check option is on the tablet straight away, and his level is settled at a Weekly Review.
+2. **What ends and what carries on** (`carryOver`). Say in a line what ends: the `ending` term skills, which keep
+   their levels and evidence and can come back. Say in a line what carries on (`carryingOn`). Then recommend
+   retiring each `retirable` Mastered year skill, with the options that only exercise it
+   (`optionsOnlyForRetirable`). On her yes, `retire_skill` and `retire_option`. An option that still exercises
+   another skill stays: say so.
+3. **The "for Term Planning" list** (`forTermPlanning`: what Weekly Reviews noted that no skill covers), one item at
+   a time, each with your pick: make it a skill (a year skill now, or one for a topic below), an option, or a topic;
+   keep it for a later Term Planning ("planes and lift: save it for a term on forces"); or drop it. Save what it
+   becomes with the plan edits on her yes, then `settle_for_term_planning`: `used` with what it became in a few words
+   ("Skill: Calculates change and compares prices"), `kept` or `dropped`. An item kept from before comes up again;
+   one you'll use as a topic is settled once that topic's skills are saved.
+4. **Topics.** One per term-span Subject (most Science and History), one Subject at a time. Draw it first from the
+   Interests page and the "for Term Planning" list, then from the Plan and the curriculum, and give your reason ("the freshest, and it's in Year 5").
+   She can swap it before any skills are drafted.
+   - **Bring back before drafting.** Call `find_retired_skills` with the topic's Subject and likely codes. Offer a
+     related Retired Skill first ("I'd bring it back rather than write a new one, so this term's evidence adds to
+     last year's"), and draft new skills only for what's new. On her yes, `bring_back_skill`: it keeps its level and
+     evidence. If it has `needsCheck` (retired more than a Term ago), propose a check option with it and pass it as
+     `check`.
+   - **Then 3–6 term skills in one list**, each one progression step in size, with its v9 content descriptions, its
+     span and its starting level. Each Science topic gets one **"doing science"** skill (planning a fair test,
+     recording observations), so he isn't only reading about it. Save them with `add_skill`.
+   - When an Interest becomes a topic, add a dated note under it on the Interests page: "→ became Term 2 2027 topic
+     (4 Apr)". Never delete the Interest.
+5. **Skills of the right size.** A skill is about one progression step: could two pieces of evidence, weeks apart,
+   show it? New ones start at *Introduced*; propose up to *Secure* only where evidence or the baseline shows it, and
+   say why. If she asks for a skill that's too small ("the 7 times table"), suggest it as an option on the skill it
+   belongs to. If it's too big ("understands fractions"), split it into the next steps and recommend the first. Say
+   so once. If she insists, add it as she wants with `added_by_ash`.
+6. **Options.** One list for the Term: the ones carried over (`options`), then new ones, each with the 1–3 skills it
+   mainly exercises. Put the ones he can do on his own first, mark the others ✋, and say how many need a grown-up
+   ("✋ needs a grown-up, 2 of 8"). She crosses out, adds or fixes. Save with `add_option`, or `retire_option` for a
+   carried-over one she drops. Then point out once, in a line, any option with no skill and any skill with no
+   option (`gaps`). Don't fix them without her yes.
+7. **Cadence.** At the first Term Planning, propose it as a short table (from the Plan, or your pick), and
+   `set_cadence` on her yes. After that it carries over: raise it only for a Subject in `subjectsWithNoSkills`, or
+   one the Weekly Reviews flagged as slipping.
+8. **The term page.** Ask one skippable question: "Anything you want to write down about this term?" File her answer,
+   lightly tidied and in her words, under **Term intentions** on the Term's page in the Knowledge Base (per the
+   Index). Below it, add a separate **plan snapshot** in your words, marked as written by Claude: the topics, the
+   skills that are new, back or retired, the number of options, and the cadence. The live plan stays in the records.
+   Then `mark_plan_part` the `term page` done.
+
+**Putting it live.** When `term.started` is false, the plan reaches the tablet on the Term's first day by itself: say
+so. When the Term has already begun, ask once at the end: "Put it on the tablet now?" On her yes, `activate_plan`.
+Check options are on the tablet straight away either way.
+
+**The reminder.** Add the next Term Planning to **Ash's own calendar**, never the family calendar: "Term Planning with
+Claude", a Sunday afternoon about two weeks before the next Term starts.
+
+**End with the receipt.** A short list: skills (new, back, retired), options (in and out), cadence, anything left
+open, what went on the term page, the reminder, and when it all reaches the tablet. Then "Anything I got wrong?".
+
+**At the end of the trial Term Planning** (the first one, mid-Term), offer the Back-fill in one line: "Want to bring
+some of his 2026 work into the records? That's the Back-fill. We can do it now, or any time you say 'back-fill'."
