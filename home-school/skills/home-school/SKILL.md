@@ -6,8 +6,7 @@ description: Use for anything about the child's learning, his week, the Learning
 # Home School
 
 Call the Home School connector's `get_guide` tool first and follow its house rules. Then check the Knowledge Base
-has its Index ([Moving In](#moving-in)). For how the week is going or what's in the plan, call `read_plan`. The
-Annual Report and Back-fill procedures arrive with their tickets.
+has its Index ([Moving In](#moving-in)). For how the week is going or what's in the plan, call `read_plan`.
 
 ## Moving In
 
@@ -103,29 +102,26 @@ is skippable, with the default you'll use if she skips it:
 
 Ask them together in one reply. A plain recording asks one question or none.
 
-1. **Find the day and place.** Read the matching Event from her Calendar (today's, or the day she names) for
-   when and where it happened. A day like "sunday" becomes its date. When it's unclear ("this week"), your one
-   question is which day, with today as the default.
-2. **Check what's already there.** Call `recent_activities`. If he already logged it on the tablet, her words go
-   on that Activity with `add_parent_observation`, and you record nothing new. Mention his Self-Report only
-   when it differs from what she says (she says it was easy, he said 🤯 Brain-stretch).
-3. **Match an option.** Call `find_options` with her words, and judge the fit yourself (`read_plan` lists every
-   option).
+1. **Find the day.** Read the matching Event from her Calendar (today's, or the day she names) for the day it
+   happened (`done_on`). A day like "sunday" becomes its date. When it's unclear ("this week"), your one question
+   is which day, with today as the default.
+2. **Check what's already there** (`recent_activities`; one Activity per thing he did). Mention his Self-Report
+   only when it differs from what she says (she says it was easy, he said 🤯 Brain-stretch).
+3. **Match an option.** Call `find_options` with her words, and judge the fit yourself.
    - Exactly one fits: record it with `record_activity` without asking, and name it in your reply.
    - Two fit: ask once, your pick first ("Free reading or Reading log? I'd say Free reading.").
    - None fits: record it as spontaneous, with a short caption in plain words.
-4. **Keep her words.** What he did or said on this one occasion, and what it shows, is the `observation`:
-   lightly tidied, in her words. "He loved the fossils" is enjoyment, not evidence of a skill; when that's all
-   she gave, your one question can be what he showed he understood, if it isn't needed for anything else. When
-   her words only name what he did ("he did some fractions"), the option says it all: leave `observation` out.
+4. **Keep her words** as the `observation`. "He loved the fossils" is enjoyment, not evidence of a skill; when
+   that's all she gave, your one question can be what he showed he understood, if it isn't needed for anything
+   else. When her words only name what he did ("he did some fractions"), the option says it all: leave
+   `observation` out.
 5. **Spontaneous work.** Propose the skills you think it exercised (from `read_plan`), and let her choose:
    confirm now (`confirm_skills`), or leave it for the Weekly Review. It counts toward cadence once confirmed.
    This is the one place the week's cadence belongs in a recording: when her choice here would fill a Jar
    ("confirming it would fill this week's Science Jar"). Otherwise the week waits until she asks.
 6. **Split the rest of her message.** One message often holds several kinds of thing:
    - one occasion → a Parent Observation in the records (steps 2–4)
-   - a reflection across weeks ("his reading has taken off since…") → a Progress Note in the Knowledge Base,
-     dated today, in her words
+   - a reflection across weeks ("his reading has taken off since…") → a Progress Note, dated today, in her words
    - a curiosity that isn't yet something to do ("he's obsessed with volcanoes") → a line on the Interests page,
      with the date and where it came up
    - something fixed in time ("dentist thursday 3pm") → an Event on the family calendar
@@ -134,7 +130,7 @@ Ask them together in one reply. A plain recording asks one question or none.
    (`retire_option`, `add_option`, or the tools in [Changing the plan](#changing-the-plan)); otherwise the plan
    stays as it is.
 8. **End with the receipt.** A short list of what was saved where (records, Home School doc, calendar), the
-   upload link as one quiet line, any questions, then the closing line, word for word: "Anything I got wrong?".
+   upload link, any questions, then the closing line, word for word: "Anything I got wrong?".
    If a result carried `reviewReminder`, [the missed-review line](#the-missed-review-line) comes after it, last.
 
 ### Reading files back
@@ -168,7 +164,8 @@ none, ask her where it goes, with your pick first. Progress Notes are never rewr
 ### Changing the plan
 
 Ash can change the current Term's plan in any chat: its skills, its options and its Subject Cadence. Each change is
-live straight away, on the tablet too. Make it only on her yes, one question with your pick first.
+live straight away, on the tablet too (once that plan is live; until then it waits with the plan). Make it only on
+her yes, one question with your pick first.
 
 1. **A new skill.** Size it to about one progression step ("Recalls times tables to 10×10", not "Multiplication"
    or "the 7 times table"). Find its codes with `look_up_curriculum` (by Subject and his year level, or a
@@ -201,6 +198,19 @@ Offer ideas or follow-ups only when she asks for them. Then:
 3. The ones she picks go live as options straight away (`add_option`, with `needs_grown_up` where it applies).
    The rest are dropped, saved nowhere.
 4. "The pizza one for Friday" stays an option: options have no time. Create an Event only when she asks for one.
+
+## Chores
+
+Either parent manages the household's Chores through `list_chores`, `add_chore`, `change_chore` and `retire_chore`;
+chores aren't the Learning Plan, so no waiting for Ash's yes.
+
+- **A clear request:** act straight away, then report what changed in one line: "Added 'Put the bins out', every
+  7 days, parents, due today."
+- **Something unclear:** ask, one question. A new chore needs how often and who it's for (parents, child or both),
+  with no defaults. Words that match more than one chore (check `list_chores`): ask which, naming them.
+- **Done recently:** pass `last_done_on` so it isn't due on day one. It credits no one.
+- **Retire, never delete.** Adding a retired chore's name brings it back with its history; say it came back.
+- Claiming chores and ticking them off happen on the tablet, not through you.
 
 ## Weekly Review
 
@@ -256,21 +266,29 @@ the start, and `read_plan` for the skills and options to pick from.
    has no skills yet: show it, don't ask about it. If she wants a change, it's `set_cadence` or a new option.
    `slippedWeeks` counts this week only once it can no longer reach its cadence; when this week can still make it,
    say "short the last 2 weeks" instead of "2nd week running".
-7. **Then one skippable question:** "Anything you're noticing that should go in the Progress Notes?". File her
+7. **Then the Annual Report's gaps**, only when `reportGaps` has anything in `toRaise` (from three months before the
+   window opens). Say once which of English, Maths and a third subject still lack a Work Sample pair, and what the
+   others have: "The Annual Report is due from 15 Nov. Maths and Science already have a good earlier/later pair.
+   English doesn't: there's no piece of his own writing since the March letter." Then offer one tablet option for
+   the later, harder piece, on the skill of a `startingPoints` piece (or one from `read_plan`), drawn from his
+   Interests where one fits: "Want an option for the tablet, *Write a report: how planes stay up*?". On her yes,
+   `add_option`. A gap not in `toRaise` was said in the last two weeks: don't raise it. Nothing else in the review
+   changes.
+8. **Then one skippable question:** "Anything you're noticing that should go in the Progress Notes?". File her
    answer as a Progress Note in the Home School doc, dated today, where the Index points
    ([curation](#knowledge-base-curation)), lightly tidied and never rewritten into your voice. If she skips it,
    file nothing.
-8. **Record the review.** `record_weekly_review` with `kind: "full"`. Then add one line for this review to the
+9. **Record the review.** `record_weekly_review` with `kind: "full"`. Then add one line for this review to the
    term's Weekly Reviews page in the Home School doc (where the Index points): the date and the decisions, short
    ("25 Oct: Multiplication facts → Mastered; fossils → Practising; fraction strips added; reading log out. History
    0 for 3 weeks (tour on Thu).").
-9. **End with the summary.** A short list of what changed, then "Anything I got wrong?":
-   - Skills confirmed (and which were retired skills)
-   - Levels set, then "No change:" with every other current skill from `read_plan`, short names
-   - Options added or taken out
-   - For Term Planning, anything noted
-   - Knowledge Base: the Progress Note (if any) and the Weekly Reviews line
-10. **The calendar reminder.** At the end of a full review, look on Ash's own calendar (not the family one) for the
+10. **End with the summary.** A short list of what changed, then "Anything I got wrong?":
+    - Skills confirmed (and which were retired skills)
+    - Levels set, then "No change:" with every other current skill from `read_plan`, short names
+    - Options added or taken out
+    - For Term Planning, anything noted
+    - Knowledge Base: the Progress Note (if any) and the Weekly Reviews line
+11. **The calendar reminder.** At the end of a full review, look on Ash's own calendar (not the family one) for the
     weekly "Weekly Review with Claude" Event. If there isn't one, offer once to add it, Sunday afternoon, repeating
     every week, on her own calendar so the tablet never shows it. Add it on her yes.
 
@@ -377,3 +395,123 @@ open, what went on the term page, the reminder, and when it all reaches the tabl
 
 **At the end of the trial Term Planning** (the first one, mid-Term), offer the Back-fill in one line: "Want to bring
 some of his 2026 work into the records? That's the Back-fill. We can do it now, or any time you say 'back-fill'."
+
+## Annual Report
+
+Ash says "annual report", prompted by the "Annual Report with Claude" reminder on her own calendar about four weeks
+before the window opens. Call `open_annual_report` at the start, and again whenever you pick up. Work through the
+records and the Knowledge Base only: **nothing is ever sent by you or the system.** Ash sends the report herself, on
+the department's online form from the laptop, and signs the declaration (she applied for the registration).
+
+There are four parts, in order, each saved on her yes so she can stop anywhere: **the six samples** (with a note on
+each), **the written sections**, **the Program Summary**, then sending. When `samples` already has entries, or the
+draft page has sections, say in one line what's in and pick up at the next part.
+
+1. **Open with the dates, in a few lines.** When it has to be sent (`dates.windowOpens` to `windowCloses`; there's
+   no extension) and what it covers (since `period.from`). Look on **Ash's own calendar** (never the family one) for
+   a "Send the Annual Report" Event; if there isn't one, add it for `sendItOn`, all day, and say so. Name the four
+   parts. Go straight into English in the same reply.
+2. **The samples, a pair at a time.** One question per Subject, each with your pick.
+   - **English, then Maths** (`pairs.english`, `pairs.maths`). Put forward the best pair: show both pieces (title,
+     date, kind, level) and say in a line why the later one is harder, from the two notes. Check it really is: the
+     later task, not only the later level. English must be his own writing; skip a pair that isn't. "Use these?" On
+     her yes, `save_work_sample` 1 and 2 (3 and 4 for Maths), the earlier piece first. She can ask for the next best.
+   - **The third subject.** List every Subject in `pairs.otherSubjects` with its best pair, one line each, and
+     recommend one. Say in a line which Subjects have only single pieces, so can't be a pair. Ash chooses; save it as
+     5 and 6.
+   - **No pair** for English or Maths: say so plainly, and offer the two best pieces on one skill as chosen by Ash.
+   - **Videos are never offered**, and no video goes in the report. A video's note can still feed the written
+     sections.
+   - **A piece she loves that isn't a pair** (or a refusal from `save_work_sample`): explain once that the
+     department wants two pieces on the same skill, the second harder, so they can see progress, and offer it as
+     **Additional Material** (`set_additional_material`). If she still wants it as a sample, save it with
+     `chosen_by_ash`, and keep the better piece it replaced as Additional Material.
+3. **A note on each sample.** The department wants each one dated, annotated and reviewed: the note shows what it
+   is and how a parent supported it or gave feedback. Draft a one-line note for each from its Evidence note. Where any
+   don't show her support, ask one short question for those together ("For the veggie beds the note only says he
+   counted squares. What did you do to help him?"). Then `note_work_samples`, and show her the six notes.
+4. **The written sections, one at a time,** on the year's **Annual Report draft** page in the Knowledge Base (under
+   the year's page, per the Index; make it if it's missing and add it to the Index). Save its web link with
+   `set_report_draft_page` as soon as you make or find it, unless `draftPage` already has it. For each: draft it in
+   chat, change what she asks, and save it on her yes.
+   - **Sources:** her Progress Notes, the term pages' plan snapshots and the Weekly Reviews lines (Knowledge Base),
+     and `levels` (each skill's level history over the year). Use her words where she wrote them, quoted, and never
+     rewrite them into your voice.
+   - **First the year in review**, answering the department's questions in order: overall impressions, goals, changes
+     made, highlights and lowlights, where he had most success.
+   - **Then English, Maths and the third subject:** the approaches used, the progress between its two samples (by
+     number), and the level of the work for his age. Propose the level from the year levels of the skills' v9 codes
+     (`levels`; `look_up_curriculum` when unsure), "at Year 5", "at to above"; Ash decides.
+   - **Additional Material** is listed at the end of the page, a line each.
+5. **The Program Summary**, the last section of the draft page, in the department's goal-directed shape: one goal for
+   each Subject, from the year skills not yet Mastered (`levels`), his Interests and the current Plan's goals. Draft,
+   show, and save on her yes. It's part of the report and frozen with it: an input to next year's Plan, which is
+   written at the year's first Term Planning, never the Plan itself.
+6. **Ready to send.** Say it's ready from `windowOpens`, and that she sends it from the laptop (the form doesn't work
+   on phones), copying each section from the draft page into the form. Give her the **Report Pack** link
+   (`reportPack`) as one line: on the laptop, signed in, it has one PDF of the six samples, each labelled ("Sample 3 ·
+   Maths · 10 Feb 2027") with its note, the Additional Material as files, and a link to the draft page. Then
+   "Anything I got wrong?".
+
+### Once it's sent
+
+Ash tells you ("sent it! confirmation number HE-58213").
+
+1. `record_report_sent` with the school year, `sent_on` (today unless she says another day) and the confirmation
+   number. The records already know when he was registered. That closes the year: its samples are marked used in the
+   report and can't change.
+2. **Mark the draft page final:** a first line "Final: sent 18 Nov 2027 (HE-58213). Not edited after this." Never
+   edit the page again.
+3. **Next year's reminder:** "Annual Report with Claude" on **Ash's own calendar**, never the family one, on
+   `nextReport.reminderOn`, a Sunday afternoon.
+4. Reply in a few lines: recorded as sent with the date and number, the six samples marked used, the page final, and
+   the reminder's date. The department's letter can take a while: when she says it came, file it in the Knowledge
+   Base (per the Index) as a one-line summary and a link.
+
+## Back-fill
+
+A one-off chat that brings some of his 2026 work into the records: the sent 2026 Annual Report's samples, plus a few
+recent pieces Ash picks that show where he is now. Nobody goes back through all of 2026. She says "back-fill" (you
+offered it at the end of the trial Term Planning), or `get_guide` says a Back-fill isn't finished: then offer once,
+after Moving In, to finish it, and accept "not now".
+
+Call `back_fill` first. When `pieces` is empty, start at step 1. Otherwise pick up where she stopped: say in one line
+what's in and what's left (`waiting`), and go to that step.
+
+1. **Ask for the pieces, once.** "Attach the 2026 report you sent, and list a few recent pieces you'd like in: a
+   photo, a worksheet, a project. A handful is plenty."
+2. **Propose one Activity per piece, as one list.** Each line: a short caption, the date he did the work, and its
+   skills, with your pick. "Yes to all, or tell me which to change."
+   - **The date** is when he did the work: the report's sample date, else ask once for every undated piece together.
+     A month is enough ("about July"): pass `YYYY-MM` and it's marked approximate.
+   - **Skills:** 1–3 skills that already exist, named as `read_plan` names them (a Retired Skill can take it too).
+     Never draft a new one here. A piece that fits none is "no skill, from before the plan" (`skills: []`): it's kept
+     and never asked about again. If it shows something worth planning for, offer once to note it for Term Planning
+     (`note_for_term_planning` with its Activity).
+   - **The report's annotation**, or her words about the piece, is its `observation`. Each of the report's samples
+     gets `used_in_report: 2026`.
+   - On her yes, `record_back_fill` each piece.
+3. **One upload link.** Give `uploadLink` once, as one line: "Add every piece's files here: <link>. Tell me when
+   they're in." It's one page for the whole back-fill.
+4. **Read them back.** When she says they're in, `read_evidence` each piece with files. Write a one-line note on
+   each photo and document (what it shows), `save_evidence_notes`, and show her the notes in one list.
+   - **A file dated clearly later than the work** (`daysFromActivity`, such as a photo of a worksheet taken this
+     month): ask once for all of them together, "These were photographed this month, but the work's from July.
+     Date them to the work?". On her yes, `correct_capture_date` each to its piece's `doneOn`. A file with no date
+     of its own is already dated to the work, marked approximate.
+   - **Levels:** propose none. The next Weekly Review weighs these pieces with the rest. Say so in a line.
+5. **The 2026 report's text.** Ask once: "Shall I put the report's text on a new 2026 page in the Knowledge Base,
+   marked final?" On her yes, make a top-level **2026** page (per the Index) with its written sections and Program
+   Summary as she sent them, under a first line "Final: sent <date>". File the original as a one-line summary and a
+   link, and add the 2026 page to the Index.
+6. **The report's record.** Ask for the date she sent it, the confirmation number and the date he was registered (if
+   the report doesn't say), then `record_report_sent` with `school_year: 2026`. Not sent yet: say the pieces are in,
+   and that you'll record it when she tells you it's sent.
+7. **The reminder.** From `nextReport`, add "Annual Report with Claude" to **Ash's own calendar**, never the family
+   calendar: a Sunday afternoon about 4 weeks before `windowOpens`.
+8. **End with what went where.** One line per piece: its date (marked "about" when approximate), its skills or "no
+   skill, from before the plan", and its files and notes. Then the 2026 page, the report's record and the reminder.
+   Then "Anything I got wrong?".
+
+Back-filled pieces never count toward cadence or Balance, so the trial week's numbers stay honest. Stopping anywhere
+loses nothing: each piece is saved as you go, and the next chat offers to finish.
