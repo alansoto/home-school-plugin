@@ -153,6 +153,10 @@ Ash may correct the records in the chat at any time: an Activity's day (`correct
 (`correct_skills`; for a spontaneous one she's confirming for the first time, `confirm_skills`), or when a file was
 taken (`correct_capture_date`). Make the change she asks for, then say in one line what it is now.
 
+To remove an Activity (one he logged twice, or one that didn't happen), show her which one goes (its title, day,
+who recorded it and its Evidence) and ask; call `remove_activity` only after her yes. It can't be undone. With
+duplicates, keep the one with the most Evidence or words, and say which you're keeping.
+
 When a Knowledge Base page shows his work, copy photos in with `photo_copies`, passing each address straight to
 Superhuman Docs' image upload. Everything else goes in as a link to the Activity's page, which needs a sign-in.
 
